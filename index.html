@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scripty Hub - Script Marketplace</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-code"></i>
+                <span>Scripty Hub</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#marketplace" class="nav-link">Marketplace</a>
+                <a href="#upload" class="nav-link" id="uploadLink" style="display:none;">Upload Script</a>
+                <a href="#admin" class="nav-link" id="adminLink" style="display:none;">Admin Panel</a>
+                <div class="auth-buttons">
+                    <button class="btn-secondary" id="loginBtn">Login</button>
+                    <button class="btn-primary" id="registerBtn">Register</button>
+                    <div class="user-menu" id="userMenu" style="display:none;">
+                        <span id="username"></span>
+                        <button class="btn-secondary" id="logoutBtn">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Welcome to Scripty Hub</h1>
+                <p>The ultimate marketplace for buying and selling scripts</p>
+                <button class="btn-primary" id="exploreBtn">Explore Scripts</button>
+            </div>
+        </section>
+
+        <!-- Marketplace Section -->
+        <section id="marketplace" class="marketplace">
+            <div class="container">
+                <h2>Script Marketplace</h2>
+                <div class="filters">
+                    <input type="text" id="searchInput" placeholder="Search scripts...">
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="web">Web Development</option>
+                        <option value="automation">Automation</option>
+                        <option value="games">Games</option>
+                        <option value="utilities">Utilities</option>
+                    </select>
+                </div>
+                <div class="scripts-grid" id="scriptsGrid">
+                    <!-- Scripts will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Upload Section -->
+        <section id="upload" class="upload-section" style="display:none;">
+            <div class="container">
+                <h2>Upload Your Script</h2>
+                <form id="uploadForm" class="upload-form">
+                    <input type="text" id="scriptTitle" placeholder="Script Title" required>
+                    <textarea id="scriptDescription" placeholder="Script Description" required></textarea>
+                    <select id="scriptCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="web">Web Development</option>
+                        <option value="automation">Automation</option>
+                        <option value="games">Games</option>
+                        <option value="utilities">Utilities</option>
+                    </select>
+                    <input type="number" id="scriptPrice" placeholder="Price ($)" min="0" step="0.01" required>
+                    <select id="paymentMethod" required>
+                        <option value="">Select Payment Method</option>
+                        <option value="paypal">PayPal</option>
+                        <option value="stripe">Credit Card (Stripe)</option>
+                        <option value="crypto">Cryptocurrency</option>
+                        <option value="bank">Bank Transfer</option>
+                    </select>
+                    <div class="upload-options">
+                        <label class="upload-method">
+                            <input type="radio" name="uploadMethod" value="paste" checked> Paste Code
+                        </label>
+                        <label class="upload-method">
+                            <input type="radio" name="uploadMethod" value="file"> Upload File
+                        </label>
+                    </div>
+                    <textarea id="scriptCode" placeholder="Paste your script code here..." required></textarea>
+                    <input type="file" id="scriptFile" accept=".js,.py,.php,.html,.css,.txt,.json,.xml,.sql,.sh,.bat,.ps1" style="display:none;">
+                    <button type="submit" class="btn-primary">Upload Script</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Admin Panel -->
+        <section id="admin" class="admin-panel" style="display:none;">
+            <div class="container">
+                <h2>Admin Panel</h2>
+                <div class="admin-tabs">
+                    <button class="tab-btn active" data-tab="scripts">Manage Scripts</button>
+                    <button class="tab-btn" data-tab="users">Manage Users</button>
+                    <button class="tab-btn" data-tab="purchases">View Purchases</button>
+                    <button class="tab-btn" data-tab="offers">Create Offers</button>
+                </div>
+                
+                <div id="scripts-tab" class="tab-content active">
+                    <h3>All Scripts</h3>
+                    <div id="adminScriptsGrid"></div>
+                </div>
+                
+                <div id="users-tab" class="tab-content">
+                    <h3>All Users</h3>
+                    <div id="adminUsersGrid"></div>
+                </div>
+                
+                <div id="purchases-tab" class="tab-content">
+                    <h3>All Purchases</h3>
+                    <div id="adminPurchasesGrid"></div>
+                </div>
+                
+                <div id="offers-tab" class="tab-content">
+                    <h3>Create Special Offers</h3>
+                    <form id="offerForm">
+                        <input type="text" id="offerTitle" placeholder="Offer Title" required>
+                        <textarea id="offerDescription" placeholder="Offer Description" required></textarea>
+                        <input type="number" id="discountPercent" placeholder="Discount %" min="0" max="100" required>
+                        <input type="date" id="offerExpiry" required>
+                        <button type="submit" class="btn-primary">Create Offer</button>
+                    </form>
+                    <div id="activeOffers"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm">
+                <input type="text" id="loginUsername" placeholder="Username" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Register</h2>
+            <form id="registerForm">
+                <input type="text" id="regUsername" placeholder="Username" required>
+                <input type="email" id="regEmail" placeholder="Email" required>
+                <input type="password" id="regPassword" placeholder="Password" required>
+                <button type="submit" class="btn-primary">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script Detail Modal -->
+    <div id="scriptModal" class="modal">
+        <div class="modal-content large">
+            <span class="close">&times;</span>
+            <div id="scriptDetails"></div>
+        </div>
+    </div>
+
+    <!-- Purchase Modal -->
+    <div id="purchaseModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Purchase Script</h2>
+            <div id="purchaseDetails"></div>
+            <form id="purchaseForm">
+                <input type="text" id="buyerName" placeholder="Your Name" required>
+                <input type="email" id="buyerEmail" placeholder="Your Email" required>
+                <select id="buyerPayment" required>
+                    <option value="">Select Payment Method</option>
+                    <option value="paypal">PayPal</option>
+                    <option value="stripe">Credit Card</option>
+                    <option value="crypto">Cryptocurrency</option>
+                    <option value="bank">Bank Transfer</option>
+                </select>
+                <input type="text" id="paymentDetails" placeholder="Payment Details (Email/Address/Account)" required>
+                <button type="submit" class="btn-primary">Complete Purchase</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="notifications" class="notifications"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
